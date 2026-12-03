@@ -9,6 +9,13 @@ enum PlayerState
 	HEAVY_ATTACK,
 	DAMAGE
 };
+struct HitBox
+{
+	float left;
+	float top;
+	float right;
+	float bottom;
+};
 
 struct PLAYER
 {
@@ -16,14 +23,23 @@ struct PLAYER
 	float y;
 	float vx;
 	
-	int hp;
-	int frame;
-	int animCount;
+	int hp; // キャラクターのHP
+	int frame; // キャラクターのフレーム
+	int animCount; // アニメーションのカウント
+	int attackTimer; // 攻撃時間の管理
+	int damageTimer; // ダメージ時間の管理
 
-	bool isMoving;
-	bool isFacingRight;
+	bool isMoving; // 移動中かどうか
+	bool isFacingRight; // 右を向いているかどうか
+	bool isAttacking; // 攻撃中かどうか
+	bool isHeavyAttacking; // 攻撃中かどうか
+	bool attackActive; // 攻撃判定が有効か
+	bool hasHit; // 既に攻撃が命中したか
+	bool isDamaged; // ダメージ食らっている最中かどうか
 
 	PlayerState state;
+	HitBox hurtBox; // 食らい判定
+	HitBox attackBox; // 攻撃判定
 };
 
 // プレイヤーの変数
@@ -36,6 +52,7 @@ extern int imgWalk1;
 extern int imgLightAttack1;
 extern int imgHeavyAttack1;
 extern int imgDamage1;
+
 extern int imgIdle2;
 extern int imgWalk2;
 extern int imgLightAttack2;
@@ -48,6 +65,16 @@ void InitPlayer(void);
 void MovePlayer(void);
 // プレイヤーのアニメーション
 void UpdatePlayer(void);
+// プレイヤーの攻撃
+void AttackPlayer(void);
+// 当たり判定の更新
+void UpdateHitBox(void);
+// 当たり判定の描画
+void DrawHitBox(void);
+// 当たり判定の衝突確認
+bool CheckHitBox(HitBox box1,HitBox box2);
+// 当たり判定の衝突確認
+void CheckPlayerAttack(void);
 // プレイヤーの描画
 void DrawPlayer(void);
 // プレイヤー画像の読み込み
