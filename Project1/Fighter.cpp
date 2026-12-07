@@ -67,6 +67,9 @@ void InitPlayer(void)
 	player1.hasHit = false;
 	player1.isDamaged = false;
 	player1.damageTimer = 0;
+	player1.knockBack = 0;
+	player1.knockBackTimer = 0;
+	player1.isKO = false;
 
 	// プレイヤー2の初期化
 	player2.x = 660;
@@ -85,6 +88,9 @@ void InitPlayer(void)
 	player2.hasHit = false;
 	player2.isDamaged = false;
 	player2.damageTimer = 0;
+	player2.knockBack = 0;
+	player2.knockBackTimer = 0;
+	player2.isKO = false;
 }
 
 // プレイヤーの移動
@@ -111,13 +117,13 @@ void MovePlayer(void)
 	if (pad2 & PAD_INPUT_RIGHT) { p2Dir = 1; }
 
 	// プレイヤー1の移動
-	if (!player1.isAttacking && !player1.isDamaged)
+	if (!player1.isAttacking && !player1.isDamaged && !player1.isKO)
 	{
 		player1.x += p1Dir * player1.vx;
 	}
 
 	// プレイヤー2の移動
-	if(!player2.isAttacking && !player2.isDamaged)
+	if(!player2.isAttacking && !player2.isDamaged && !player2.isKO)
 	{
 		player2.x += p2Dir * player2.vx;
 	}
@@ -130,8 +136,8 @@ void MovePlayer(void)
 	if (player2.x > 928) { player2.x = 928; }
 
 	// 移動状態の更新
-	player1.isMoving = (p1Dir != 0 && !player1.isAttacking && !player1.isDamaged);
-	player2.isMoving = (p2Dir != 0 && !player2.isAttacking && !player2.isDamaged);
+	player1.isMoving = (p1Dir != 0 && !player1.isAttacking && !player1.isDamaged && !player1.isKO);
+	player2.isMoving = (p2Dir != 0 && !player2.isAttacking && !player2.isDamaged && !player2.isKO);
 	
 	// 向きの更新
 	player1.isFacingRight = player2.x > player1.x;
@@ -264,7 +270,7 @@ void AttackPlayer(void)
 	int HeavyKey2 = CheckHitKey(KEY_INPUT_H) | (pad2 & PAD_INPUT_A);
 
 	// プレイヤー1の強攻撃開始
-	if (HeavyKey1 && !oldHeavyKey1 && !player1.isAttacking && !player1.isDamaged)
+	if (HeavyKey1 && !oldHeavyKey1 && !player1.isAttacking && !player1.isDamaged && !player1.isKO)
 	{
 		player1.isAttacking = true;
 		player1.isHeavyAttacking = true;
@@ -273,7 +279,7 @@ void AttackPlayer(void)
 		player1.hasHit = false;
 	}
 	// プレイヤー1の弱攻撃開始
-	if (Key1 && !oldKey1 && !player1.isAttacking && !player1.isDamaged)
+	if (Key1 && !oldKey1 && !player1.isAttacking && !player1.isDamaged && !player1.isKO)
 	{
 		player1.isAttacking = true;
 		player1.isHeavyAttacking = false;
@@ -283,7 +289,7 @@ void AttackPlayer(void)
 	}
 
 	// プレイヤー2の強攻撃開始
-	if (HeavyKey2 && !oldHeavyKey2 && !player2.isAttacking && !player2.isDamaged)
+	if (HeavyKey2 && !oldHeavyKey2 && !player2.isAttacking && !player2.isDamaged && !player2.isKO)
 	{
 		player2.isAttacking = true;
 		player2.isHeavyAttacking = true;
@@ -292,7 +298,7 @@ void AttackPlayer(void)
 		player2.hasHit = false;
 	}
 	// プレイヤー2の弱攻撃開始
-	if (Key2 && !oldKey2 && !player2.isAttacking && !player2.isDamaged)
+	if (Key2 && !oldKey2 && !player2.isAttacking && !player2.isDamaged && !player2.isKO)
 	{
 		player2.isAttacking = true;
 		player2.isHeavyAttacking = false;
@@ -353,6 +359,33 @@ void AttackPlayer(void)
 	player2.attackActive = player2.isAttacking && (player2.isHeavyAttacking ? (player2.frame >= 3 && player2.frame <= 4) : (player2.frame >= 2 && player2.frame <= 3));
 }
 
+// ノックバックの更新
+void UpdateKnockBack(void)
+{
+	// プレイヤー1
+	if (player1.knockBackTimer > 0)
+	{
+		player1.x += player1.knockBack * player1.knockBackDir;
+		player1.knockBack *= 0.75f;
+		player1.knockBackTimer--;
+	}
+
+	// プレイヤー2
+	if (player2.knockBackTimer > 0)
+	{
+		player2.x += player2.knockBack * player2.knockBackDir;
+		player2.knockBack *= 0.75f;
+		player2.knockBackTimer--;
+	}
+
+	// 画面外に出ないようにする
+	if (player1.x < 32) { player1.x = 32; }
+	if (player1.x > 928) { player1.x = 928; }
+
+	if (player2.x < 32) { player2.x = 32; }
+	if (player2.x > 928) { player2.x = 928; }
+}
+
 // 当たり判定の衝突確認
 bool CheckHitBox(HitBox box1, HitBox box2)
 {
@@ -368,11 +401,14 @@ bool CheckHitBox(HitBox box1, HitBox box2)
 void CheckPlayerAttack(void)
 {
 	// プレイヤー1からプレイヤー2への攻撃
-	if (player1.attackActive && !player1.hasHit && !player2.isDamaged)
+	if (player1.attackActive && !player1.hasHit && !player2.isDamaged && !player2.isKO)
 	{
 		if (CheckHitBox(player1.attackBox, player2.hurtBox))
 		{
 			player2.hp -= player1.isHeavyAttacking ? 20 : 10;
+			player2.knockBack = player1.isHeavyAttacking ? 12.0f : 7.0f;
+			player2.knockBackTimer = 10;
+			player2.knockBackDir = (player2.x > player1.x) ? 1 : -1;
 			player2.isDamaged = true;
 			player2.damageTimer = 0;
 			player2.frame = 0;
@@ -381,17 +417,54 @@ void CheckPlayerAttack(void)
 		}
 	}
 	// プレイヤー2からプレイヤー2への攻撃
-	if (player2.attackActive && !player2.hasHit && !player1.isDamaged)
+	if (player2.attackActive && !player2.hasHit && !player1.isDamaged && !player1.isKO)
 	{
 		if (CheckHitBox(player2.attackBox, player1.hurtBox))
 		{
 			player1.hp -= player2.isHeavyAttacking ? 20 : 10;
+			player1.knockBack = player2.isHeavyAttacking ? 12.0f : 7.0f;
+			player1.knockBackTimer = 10;
+			player1.knockBackDir = (player1.x > player2.x) ? 1 : -1;
 			player1.isDamaged = true;
 			player1.damageTimer = 0;
 			player1.frame = 0;
 			player1.state = DAMAGE;
 			player2.hasHit = true;
 		}
+	}
+}
+
+// KO判定
+void CheckPlayerKO(void)
+{
+	// プレイヤー1
+	if (player1.hp <= 0 && !player1.isKO)
+	{
+		player1.hp = 0;
+		player1.isKO = true;
+
+		player1.isAttacking = false;
+		player1.attackActive = false;
+		player1.isDamaged = false;
+		player1.isMoving = false;
+
+		player1.knockBack = 0;
+		player1.knockBackTimer = 0;
+	}
+
+	// プレイヤー2
+	if (player2.hp <= 0 && !player2.isKO)
+	{
+		player2.hp = 0;
+		player2.isKO = true;
+
+		player2.isAttacking = false;
+		player2.attackActive = false;
+		player2.isDamaged = false;
+		player2.isMoving = false;
+
+		player2.knockBack = 0;
+		player2.knockBackTimer = 0;
 	}
 }
 
@@ -413,39 +486,45 @@ void UpdateHitBox(void)
 	// プレイヤー1の攻撃判定
 	if (player1.attackActive)
 	{
-		float width = player1.isHeavyAttacking ? 60 : 25;
-		float height = player1.isHeavyAttacking ? 20 : 10;
+		float width = player1.isHeavyAttacking ? 10 : 5;
+		float height = player1.isHeavyAttacking ? 22 : 16;
+
+		float centerY = player1.y - 40;
+
 		if (player1.isFacingRight)
 		{
-			player1.attackBox.left = player1.x + 30;
-			player1.attackBox.right = player1.x - 10 + width ;
+			player1.attackBox.left = player1.x;
+			player1.attackBox.right = player1.x + 26 + width ;
 		}
 		else
 		{
-			player1.attackBox.left = player1.x + 10 - width;
-			player1.attackBox.right = player1.x - 30;
+			player1.attackBox.left = player1.x - 26 - width;
+			player1.attackBox.right = player1.x;
 		}
-		player1.attackBox.top = player1.y - 40 + height / 2;
-		player1.attackBox.bottom = player1.y - 40 - height / 2;
+		player1.attackBox.top = centerY - height / 2;
+		player1.attackBox.bottom = centerY + height / 2;
 	}
 
 	// プレイヤー2の攻撃判定
 	if (player2.attackActive)
 	{
-		float width = player2.isHeavyAttacking ? 90 : 25;
-		float height = player2.isHeavyAttacking ? 50 : 30;
+		float width = player2.isHeavyAttacking ? 10 : 5;
+		float height = player2.isHeavyAttacking ? 22 : 16;
+
+		float centerY = player2.y - 40;
+
 		if (player2.isFacingRight)
 		{
-			player2.attackBox.left = player2.x + 20;
-			player2.attackBox.right = player2.x + 20 + width;
+			player2.attackBox.left = player2.x;
+			player2.attackBox.right = player2.x + 26 + width;
 		}
 		else
 		{
-			player2.attackBox.left = player2.x - 20 - width;
-			player2.attackBox.right = player2.x - 20;
+			player2.attackBox.left = player2.x - 26 - width;
+			player2.attackBox.right = player2.x;
 		}
-		player2.attackBox.top = player2.y - 40 - height / 2;
-		player2.attackBox.bottom = player2.y - 40 + height / 2;
+		player2.attackBox.top = centerY - height / 2;
+		player2.attackBox.bottom = centerY + height / 2;
 	}
 }
 

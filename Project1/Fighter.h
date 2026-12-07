@@ -22,12 +22,15 @@ struct PLAYER
 	float x;
 	float y;
 	float vx;
+	float knockBack; // ノックバックの強さ
 	
 	int hp; // キャラクターのHP
 	int frame; // キャラクターのフレーム
 	int animCount; // アニメーションのカウント
 	int attackTimer; // 攻撃時間の管理
 	int damageTimer; // ダメージ時間の管理
+	int knockBackTimer; // ノックバック時間の管理
+	int knockBackDir; // ノックバックする方向
 
 	bool isMoving; // 移動中かどうか
 	bool isFacingRight; // 右を向いているかどうか
@@ -36,6 +39,7 @@ struct PLAYER
 	bool attackActive; // 攻撃判定が有効か
 	bool hasHit; // 既に攻撃が命中したか
 	bool isDamaged; // ダメージ食らっている最中かどうか
+	bool isKO; // KO状態かどうか
 
 	PlayerState state;
 	HitBox hurtBox; // 食らい判定
@@ -63,18 +67,22 @@ extern int imgDamage2;
 void InitPlayer(void);
 // プレイヤーの移動
 void MovePlayer(void);
-// プレイヤーのアニメーション
+// プレイヤーの更新
 void UpdatePlayer(void);
 // プレイヤーの攻撃
 void AttackPlayer(void);
 // 当たり判定の更新
 void UpdateHitBox(void);
+// ノックバックの更新
+void UpdateKnockBack(void);
 // 当たり判定の描画
 void DrawHitBox(void);
 // 当たり判定の衝突確認
 bool CheckHitBox(HitBox box1,HitBox box2);
 // 当たり判定の衝突確認
 void CheckPlayerAttack(void);
+// KO判定
+void CheckPlayerKO(void);
 // プレイヤーの描画
 void DrawPlayer(void);
 // プレイヤー画像の読み込み

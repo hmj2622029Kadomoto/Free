@@ -28,7 +28,9 @@ int APIENTRY WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 		MovePlayer(); // プレイヤーの移動
 		UpdateHitBox(); // 当たり判定の更新
 		CheckPlayerAttack();
-		UpdatePlayer(); // アニメーションの更新
+		UpdateKnockBack();
+		CheckPlayerKO();
+		UpdatePlayer(); // プレイヤーの更新
 		DrawBox(0, 520, WIDTH, HEIGHT, GetColor(80, 120, 80), TRUE);
 		DrawHitBox(); // 当たり判定の描画
 		DrawPlayer(); // プレイヤーの描画
