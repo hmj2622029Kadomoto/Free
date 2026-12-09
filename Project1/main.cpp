@@ -11,7 +11,7 @@ int APIENTRY WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 	SetGraphMode(WIDTH, HEIGHT, 32); // ウィンドウの大きさとカラービット数の指定
 	ChangeWindowMode(TRUE); // ウィンドウモードで起動
 	if (DxLib_Init() == -1) { return -1; } // ライブラリ初期化　エラーが起きたら終了
-	SetBackgroundColor(128, 255, 255); // 背景色の指定
+	SetBackgroundColor(64, 64, 64); // 背景色の指定
 	SetDrawScreen(DX_SCREEN_BACK); // 描画面を裏画面にする
 	fontWinner = CreateFontToHandle("MS ゴシック", 48, 3, DX_FONTTYPE_ANTIALIASING); // 勝利メッセージ用のフォントを作成
 
@@ -27,13 +27,14 @@ int APIENTRY WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 
 		AttackPlayer(); // 攻撃処理
 		MovePlayer(); // 移動処理
-		UpdateHitBox(); // 当たり判定の更新
-		CheckPlayerAttack();
-		UpdateKnockBack();
-		CheckPlayerKO();
 		JumpPlayer(); // ジャンプ処理
 		UpdateJump(); // ジャンプの更新
+		UpdateKnockBack();
 		UpdatePlayer(); // プレイヤーの更新
+
+		UpdateHitBox(); // 当たり判定の更新
+		CheckPlayerAttack();
+		CheckPlayerKO();
 		DrawBox(0, 520, WIDTH, HEIGHT, GetColor(80, 120, 80), TRUE);
 		DrawHitBox(); // 当たり判定の描画
 		DrawPlayer(); // プレイヤーの描画

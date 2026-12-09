@@ -8,6 +8,10 @@ enum PlayerState
 	CROUCH,
 	JUMP,
 	FAIR,
+	BAIR,
+	NAIR,
+	UAIR,
+	DAIR,
 	LIGHT_ATTACK,
 	HEAVY_ATTACK,
 	DAMAGE,
@@ -38,11 +42,17 @@ struct Player
 	int knockBackTimer; // ノックバック時間の管理
 	int knockBackDir; // ノックバックする方向
 	int koTimer;
+	int nairHitTimer; // Nairの連続ヒット間隔
 
 	bool isMoving; // 移動中かどうか
 	bool isFacingRight; // 右を向いているかどうか
 	bool isAttacking; // 攻撃中かどうか
 	bool isAirAttacking; // 攻撃中かどうか
+	bool isFairAttacking; // 空中前攻撃中かどうか
+	bool isBairAttacking; // 空中後攻撃中かどうか
+	bool isNairAttacking; // 空中N攻撃中かどうか
+	bool isUairAttacking; // 空中上攻撃中かどうか
+	bool isDairAttacking; // 空中上攻撃中かどうか
 	bool isHeavyAttacking; // 攻撃中かどうか
 	bool isJumping; // ジャンプ中かどうか
 	bool isCrouching; // しゃがみ中かどうか
@@ -51,7 +61,6 @@ struct Player
 	bool hasHit; // 既に攻撃が命中したか
 	bool airHasHit; // 空中攻撃が既に攻撃が命中したか
 	bool hasAirAttacked; // 今回のジャンプですでに空中攻撃したか
-	bool isBairAttacking;
 	bool isDamaged; // ダメージ食らっている最中かどうか
 	bool isKO; // KO状態かどうか
 
@@ -75,6 +84,10 @@ extern int imgCrouch1;
 extern int imgJump1;
 extern int imgLightAttack1;
 extern int imgFair1;
+extern int imgBair1;
+extern int imgNair1;
+extern int imgUair1;
+extern int imgDair1;
 extern int imgHeavyAttack1;
 extern int imgDamage1;
 extern int imgKO1;
@@ -85,6 +98,10 @@ extern int imgCrouch2;
 extern int imgJump2;
 extern int imgLightAttack2;
 extern int imgFair2;
+extern int imgBair2;
+extern int imgNair2;
+extern int imgUair2;
+extern int imgDair2;
 extern int imgHeavyAttack2;
 extern int imgDamage2;
 extern int imgKO2;
