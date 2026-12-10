@@ -13,7 +13,9 @@ enum PlayerState
 	UAIR,
 	DAIR,
 	LIGHT_ATTACK,
-	HEAVY_ATTACK,
+	FHEAVY_ATTACK,
+	UHEAVY_ATTACK,
+	DHEAVY_ATTACK,
 	DAMAGE,
 	KO
 };
@@ -53,7 +55,10 @@ struct Player
 	bool isNairAttacking; // ‹ó’†NUŒ‚’†‚©‚Ç‚¤‚©
 	bool isUairAttacking; // ‹ó’†ãUŒ‚’†‚©‚Ç‚¤‚©
 	bool isDairAttacking; // ‹ó’†ãUŒ‚’†‚©‚Ç‚¤‚©
-	bool isHeavyAttacking; // UŒ‚’†‚©‚Ç‚¤‚©
+	bool isHeavyAttacking; // ‹­UŒ‚’†‚©‚Ç‚¤‚©
+	bool isFHeavyAttacking; // ‹­UŒ‚’†‚©‚Ç‚¤‚©
+	bool isUHeavyAttacking; // ã‹­UŒ‚’†‚©‚Ç‚¤‚©
+	bool isDHeavyAttacking; // ‰º‹­UŒ‚’†‚©‚Ç‚¤‚©
 	bool isJumping; // ƒWƒƒƒ“ƒv’†‚©‚Ç‚¤‚©
 	bool isCrouching; // ‚µ‚á‚ª‚İ’†‚©‚Ç‚¤‚©
 	bool attackActive; // UŒ‚”»’è‚ª—LŒø‚©
@@ -88,7 +93,9 @@ extern int imgBair1;
 extern int imgNair1;
 extern int imgUair1;
 extern int imgDair1;
-extern int imgHeavyAttack1;
+extern int imgFHeavyAttack1;
+extern int imgUHeavyAttack1;
+extern int imgDHeavyAttack1;
 extern int imgDamage1;
 extern int imgKO1;
 
@@ -102,7 +109,9 @@ extern int imgBair2;
 extern int imgNair2;
 extern int imgUair2;
 extern int imgDair2;
-extern int imgHeavyAttack2;
+extern int imgFHeavyAttack2;
+extern int imgUHeavyAttack2;
+extern int imgDHeavyAttack2;
 extern int imgDamage2;
 extern int imgKO2;
 
