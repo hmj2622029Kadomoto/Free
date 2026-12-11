@@ -34,8 +34,8 @@ struct Player
 	float vx;
 	float vy;
 	float knockBack; // ノックバックの強さ
+	float hp; // キャラクターのHP
 	
-	int hp; // キャラクターのHP
 	int frame; // キャラクターのフレーム
 	int animCount; // アニメーションのカウント
 	int attackTimer; // 攻撃時間の管理
@@ -115,6 +115,13 @@ extern int imgDHeavyAttack2;
 extern int imgDamage2;
 extern int imgKO2;
 
+// SE
+extern int soundLightHit;
+extern int soundMediumHit;
+extern int soundHeavyHit;
+extern int soundKO;
+extern int soundBGM;
+
 // プレイヤーの初期化
 void InitPlayer(void);
 // 移動処理
@@ -141,6 +148,8 @@ void CheckPlayerAttack(void);
 void CheckPlayerKO(void);
 // プレイヤーの描画
 void DrawPlayer(void);
+// HPの描画
+void DrawPlayerHP(void);
 // 勝利メッセージの描画
 void DrawWinner(void);
 // プレイヤー画像の読み込み

@@ -38,7 +38,10 @@ int APIENTRY WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 		DrawBox(0, 520, WIDTH, HEIGHT, GetColor(80, 120, 80), TRUE);
 		DrawHitBox(); // 当たり判定の描画
 		DrawPlayer(); // プレイヤーの描画
+		DrawPlayerHP(); // HPの描画
 		DrawWinner(); // 勝利メッセージの描画
+
+
 
 		ScreenFlip(); // 裏画面の内容を表画面に反映させる
 		WaitTimer(16); // 一定時間待つ
