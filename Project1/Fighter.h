@@ -61,11 +61,12 @@ struct Player
 	bool isDHeavyAttacking; // 下強攻撃中かどうか
 	bool isJumping; // ジャンプ中かどうか
 	bool isCrouching; // しゃがみ中かどうか
-	bool attackActive; // 攻撃判定が有効か
-	bool airAttackActive; // 空中攻撃判定が有効か
-	bool hasHit; // 既に攻撃が命中したか
-	bool airHasHit; // 空中攻撃が既に攻撃が命中したか
-	bool hasAirAttacked; // 今回のジャンプですでに空中攻撃したか
+	bool attackActive; // 攻撃判定が有効かどうか
+	bool airAttackActive; // 空中攻撃判定が有効かどうか
+	bool hasHit; // 既に攻撃が命中したかどうか
+	bool airHasHit; // 空中攻撃が既に攻撃が命中したかどうか
+	bool swing; // 素振り（空振り）したかどうか
+	bool hasAirAttacked; // 今回のジャンプですでに空中攻撃したかどうか
 	bool isDamaged; // ダメージ食らっている最中かどうか
 	bool isKO; // KO状態かどうか
 
@@ -119,31 +120,52 @@ extern int imgKO2;
 extern int soundLightHit;
 extern int soundMediumHit;
 extern int soundHeavyHit;
+extern int soundSwings;
 extern int soundKO;
 extern int soundBGM;
 
+// 1人分のプレイヤー初期化
+void InitSinglePlayer(Player& player, float x);
 // プレイヤーの初期化
 void InitPlayer(void);
+// 1人分の移動処理
+void MoveSinglePlayer(Player& player,int leftKey,int rightKey,int crouchKey,int padN);
 // 移動処理
 void MovePlayer(void);
+// 1人分のプレイヤー更新
+void UpdateSinglePlayer(Player& player);
 // プレイヤーの更新
 void UpdatePlayer(void);
+// 地上攻撃の開始
+void StartGroundAttack(Player& player,int key,int oldKey,int leftKey,int rightKey,int upKey,int downKey);
+// 空中攻撃の開始
+void StartAirAttack(Player& player,int key,int oldKey,int leftKey,int rightKey,int upKey,int downKey);
 // 攻撃処理
 void AttackPlayer(void);
 // 当たり判定の更新
 void UpdateHitBox(void);
+// 1人分のノックバック更新
+void UpdateSingleKnockBack(Player& player);
 // ノックバックの更新
 void UpdateKnockBack(void);
+// 1人分のジャンプ処理
+void JumpSinglePlayer(Player& player, int jumpKey, int pad);
 // ジャンプ処理
 void JumpPlayer(void);
+// 1人分のジャンプ更新
+void UpdateSingleJump(Player& player);
 // ジャンプの更新
 void UpdateJump(void);
 // 当たり判定の描画
 void DrawHitBox(void);
 // 当たり判定の衝突確認
 bool CheckHitBox(HitBox box1,HitBox box2);
+// 1人分の当たり判定の衝突確認
+void CheckSinglePlayerAttack(Player& player1,Player& player2);
 // 当たり判定の衝突確認
 void CheckPlayerAttack(void);
+// 1人分のKO判定
+void CheckSinglePlayerKO(Player& player);
 // KO判定
 void CheckPlayerKO(void);
 // プレイヤーの描画
