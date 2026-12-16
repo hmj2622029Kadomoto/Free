@@ -46,10 +46,10 @@ int soundLightHit;
 int soundMediumHit;
 int soundHeavyHit;
 int soundSwings;
+int soundJump;
 int soundKO;
 int soundBGM;
 
-bool startedAttack;
 
 // プレイヤー画像の読み込み
 void LoadPlayerGraph(void)
@@ -90,6 +90,7 @@ void LoadPlayerGraph(void)
 	soundMediumHit = LoadSoundMem("新しいフォルダー/AS_861223_ビシィッ（殴る音・中）.mp3");
 	soundHeavyHit = LoadSoundMem("新しいフォルダー/AS_861228_ドカァッ（殴る音・強）.mp3");
 	soundSwings = LoadSoundMem("新しいフォルダー/AS_10635_フォンッ！（空振り音）.mp3");
+	soundJump = LoadSoundMem("新しいフォルダー/AS_807568_ザザッ（砂地で着地やジャンプ音に）.mp3");
 	soundKO = LoadSoundMem("新しいフォルダー/AS_1081680_B.タカタタッタター！！！.mp3");
 	soundBGM = LoadSoundMem("新しいフォルダー/AS_1680664_怒りと闘争心を煽るギター_ハードロック.wav");
 }
@@ -133,6 +134,7 @@ void DeletePlayerGraph(void)
 	DeleteSoundMem(soundMediumHit);
 	DeleteSoundMem(soundHeavyHit);
 	DeleteSoundMem(soundSwings);
+	DeleteSoundMem(soundJump);
 	DeleteSoundMem(soundKO);
 	DeleteSoundMem(soundBGM);
 }
@@ -167,6 +169,7 @@ void InitSinglePlayer(Player& player, float x)
 	player.hasAirAttacked = false;
 
 	player.isDamaged = false;
+	player.knockBackDir = 0;
 	player.isJumping = false;
 	player.isAirAttacking = false;
 	player.isFairAttacking = false;
@@ -465,6 +468,7 @@ void UpdatePlayer(void)
 // 地上攻撃の開始
 void StartGroundAttack(Player& player, int key, int oldKey, int leftKey, int rightKey, int upKey, int downKey)
 {
+	bool startedAttack = false;
 	// 横強攻撃
 	if ((leftKey | rightKey) && key && !oldKey && !player.isJumping && !player.isAttacking && !player.isDamaged && !player.isKO)
 	{
@@ -516,7 +520,7 @@ void StartGroundAttack(Player& player, int key, int oldKey, int leftKey, int rig
 void StartAirAttack(Player& player, int key, int oldKey, int leftKey, int rightKey, int upKey, int downKey)
 {
 	// 空中攻撃できる状態か確認
-	if (!player.isJumping || player.isAirAttacking || player.hasAirAttacked || player.isKO || player.isDamaged)
+	if (!key || oldKey || !player.isJumping || player.isAirAttacking || player.hasAirAttacked || player.isKO || player.isDamaged)
 	{
 		return;
 	}
@@ -553,6 +557,53 @@ void StartAirAttack(Player& player, int key, int oldKey, int leftKey, int rightK
 	else if (player.isDairAttacking) { player.state = DAIR; }
 }
 
+// 1人分の地上攻撃時間の更新
+void UpdateSingleGroundAttack(Player& player)
+{
+	if(player.isAttacking)
+	player.attackTimer++;
+
+	int attackLength = player.isHeavyAttacking ? 7 * 8 : 5 * 8;
+	if (player.attackTimer >= attackLength)
+	{
+		player.isAttacking = false;
+		player.attackTimer = 0;
+		player.frame = 0;
+
+		player.hasHit = false;
+		player.attackActive = false;
+		player.isHeavyAttacking = false;
+		player.isFHeavyAttacking = false;
+		player.isUHeavyAttacking = false;
+		player.isDHeavyAttacking = false;
+		player.animCount = 0;
+	}
+}
+
+// 1人分の攻撃判定の有効時間の更新
+void UpdateSingleAttackActive(Player& player)
+{
+	player.attackActive = false;
+	if (player.isAttacking)
+	{
+		if (player.isDHeavyAttacking)
+		{
+			player.attackActive = player.frame == 1;
+		}
+		else if (player.isUHeavyAttacking)
+		{
+			player.attackActive = (player.frame >= 1 && player.frame <= 4);
+		}
+		else if (player.isFHeavyAttacking)
+		{
+			player.attackActive = (player.frame >= 2 && player.frame <= 3);
+		}
+		else
+		{
+			player.attackActive = (player.frame >= 1 && player.frame <= 2);
+		}
+	}
+}
 
 // 攻撃処理
 void AttackPlayer(void)
@@ -597,89 +648,11 @@ void AttackPlayer(void)
 	oldKey1 = Key1;
 	oldKey2 = Key2;
 
-	// プレイヤー1の攻撃時間
-	if (player1.isAttacking)
-	{
-		player1.attackTimer++;
+	UpdateSingleGroundAttack(player1);
+	UpdateSingleGroundAttack(player2);
 
-		int attackLength = player1.isHeavyAttacking ? 7 * 8 : 5 * 8;
-		if (player1.attackTimer >= attackLength)
-		{
-			player1.isAttacking = false;
-			player1.attackTimer = 0;
-			player1.frame = 0;
-
-			player1.hasHit = false;
-			player1.attackActive = false;
-			player1.isHeavyAttacking = false;
-			player1.isFHeavyAttacking = false;
-			player1.isUHeavyAttacking = false;
-			player1.isDHeavyAttacking = false;
-			player1.animCount = 0;
-		}
-	}
-
-	// プレイヤー2の攻撃時間
-	if (player2.isAttacking)
-	{
-		player2.attackTimer++;
-		int attackLength = player2.isHeavyAttacking ? 7 * 8 : 5 * 8;
-		if (player2.attackTimer >= attackLength)
-		{
-			player2.isAttacking = false;
-			player2.attackTimer = 0;
-			player2.frame = 0;
-
-			player2.hasHit = false;
-			player2.attackActive = false;
-			player2.isHeavyAttacking = false;
-			player2.isFHeavyAttacking = false;
-			player2.isUHeavyAttacking = false;
-			player2.isDHeavyAttacking = false;
-			player2.animCount = 0;
-		}
-	}
-
-	// 攻撃判定の有効時間
-	player1.attackActive = false;
-	if (player1.isAttacking)
-	{
-		if (player1.isDHeavyAttacking)
-		{
-			player1.attackActive = player1.frame == 1;
-		}
-		else if (player1.isUHeavyAttacking)
-		{
-			player1.attackActive = (player1.frame >= 1 && player1.frame <= 4);
-		}
-		else if (player1.isFHeavyAttacking)
-		{
-			player1.attackActive = (player1.frame >= 2 && player1.frame <= 3);
-		}
-		else
-		{
-			player1.attackActive = (player1.frame >= 1 && player1.frame <= 2);
-		}
-	}
-	if (player2.isAttacking)
-	{
-		if (player2.isDHeavyAttacking)
-		{
-			player2.attackActive = player2.frame == 1;
-		}
-		else if (player2.isUHeavyAttacking)
-		{
-			player2.attackActive = (player2.frame >= 1 && player2.frame <= 4);
-		}
-		else if (player2.isFHeavyAttacking)
-		{
-			player2.attackActive = (player2.frame >= 2 && player2.frame <= 3);
-		}
-		else
-		{
-			player2.attackActive = (player2.frame >= 1 && player2.frame <= 2);
-		}
-	}
+	UpdateSingleAttackActive(player1);
+	UpdateSingleAttackActive(player2);
 }
 // 1人分のノックバック更新
 void UpdateSingleKnockBack(Player& player)
@@ -711,6 +684,7 @@ void JumpSinglePlayer(Player& player, int jumpKey, int pad)
 		{
 			player.isJumping = true;
 			player.vy = -12.0f;
+			PlaySoundMem(soundJump, DX_PLAYTYPE_BACK);
 			player.frame = 0;
 			player.animCount = 0;
 			player.hasAirAttacked = false;
@@ -743,6 +717,7 @@ void UpdateSingleJump(Player& player)
 		{
 			player.y = groundY;
 			player.vy = 0.0f;
+			PlaySoundMem(soundJump, DX_PLAYTYPE_BACK);
 			player.isJumping = false;
 			player.isAirAttacking = false;
 			player.isFairAttacking = false;
@@ -779,64 +754,65 @@ bool CheckHitBox(HitBox box1, HitBox box2)
 }
 
 //	1人分の当たり判定の衝突確認
-void CheckSinglePlayerAttack(Player& player,Player& player2)
+void CheckSinglePlayerAttack(Player& player,Player& enemy)
 {
-	if (player.attackActive && !player.hasHit && !player2.isDamaged && !player2.isKO)
+	if (player.attackActive && !player.hasHit && !enemy.isDamaged && !enemy.isKO)
 	{
-		if (CheckHitBox(player.attackBox, player2.hurtBox))
+		if (CheckHitBox(player.attackBox, enemy.hurtBox))
 		{
 			if (player.isFHeavyAttacking)
 			{
-				player2.hp -= 12.4;
-				player2.knockBack = 12.0f;
+				enemy.hp -= 12.4;
+				enemy.knockBack = 12.0f;
 				PlaySoundMem(soundHeavyHit, DX_PLAYTYPE_BACK);
 			}
 			else if (player.isUHeavyAttacking)
 			{
-				player2.hp -= 6.6;
-				player2.knockBack = 5.0f;
-				player2.vy -= 20.0f;
+				enemy.hp -= 6.6;
+				enemy.knockBack = 5.0f;
+				enemy.isJumping = true;
+				enemy.vy -= 10.0f;
 				PlaySoundMem(soundMediumHit, DX_PLAYTYPE_BACK);
 			}
 			else if (player.isDHeavyAttacking)
 			{
-				player2.hp -= 8.4;
-				player2.knockBack = 1.0f;
+				enemy.hp -= 8.4;
+				enemy.knockBack = 1.0f;
 				PlaySoundMem(soundMediumHit, DX_PLAYTYPE_BACK);
 			}
 			else
 			{
-				player2.hp -= 9.4;
-				player2.knockBack = 1.0f;
+				enemy.hp -= 9.4;
+				enemy.knockBack = 1.0f;
 				PlaySoundMem(soundMediumHit, DX_PLAYTYPE_BACK);
 			}
-			player2.knockBackTimer = 10;
-			player2.knockBackDir = (player2.x > player.x) ? 1 : -1;
-			player2.isDamaged = true;
-			player2.damageTimer = 0;
-			player2.frame = 0;
-			player2.state = DAMAGE;
+			enemy.knockBackTimer = 10;
+			enemy.knockBackDir = (enemy.x > player.x) ? 1 : -1;
+			enemy.isDamaged = true;
+			enemy.damageTimer = 0;
+			enemy.frame = 0;
+			enemy.state = DAMAGE;
 			player.hasHit = true;
 		}
 	}
 	// プレイヤー1の空中攻撃
-	if (player.airAttackActive && !player2.isKO && (player.isNairAttacking || (!player.airHasHit && !player2.isDamaged)))
+	if (player.airAttackActive && !enemy.isKO && (player.isNairAttacking || (!player.airHasHit && !enemy.isDamaged)))
 	{
-		if (CheckHitBox(player.attackBox, player2.hurtBox))
+		if (CheckHitBox(player.attackBox, enemy.hurtBox))
 		{
 			if (player.isNairAttacking)
 			{
 				if (player.nairHitTimer >= 8)
 				{
-					player2.hp -= 3.3;
-					player2.knockBack = 3.0f;
+					enemy.hp -= 3.3;
+					enemy.knockBack = 3.0f;
 					PlaySoundMem(soundLightHit, DX_PLAYTYPE_BACK);
-					player2.knockBackTimer = 10;
-					player2.knockBackDir = (player2.x > player.x) ? 1 : -1;
-					player2.isDamaged = true;
-					player2.damageTimer = 0;
-					player2.frame = 0;
-					player2.state = DAMAGE;
+					enemy.knockBackTimer = 10;
+					enemy.knockBackDir = (enemy.x > player.x) ? 1 : -1;
+					enemy.isDamaged = true;
+					enemy.damageTimer = 0;
+					enemy.frame = 0;
+					enemy.state = DAMAGE;
 
 					player.nairHitTimer = 0;
 					player.airHasHit = true;
@@ -844,39 +820,39 @@ void CheckSinglePlayerAttack(Player& player,Player& player2)
 			}
 			else if (player.isFairAttacking)
 			{
-				player2.hp -= 14.4;
-				player2.knockBack = 10.0f;
+				enemy.hp -= 14.4;
+				enemy.knockBack = 10.0f;
 				PlaySoundMem(soundHeavyHit, DX_PLAYTYPE_BACK);
 			}
 			else if (player.isBairAttacking)
 			{
-				player2.hp -= 12.6;
-				player2.knockBack = 20.0f;
+				enemy.hp -= 12.6;
+				enemy.knockBack = 20.0f;
 				PlaySoundMem(soundHeavyHit, DX_PLAYTYPE_BACK);
 			}
 			else if (player.isUairAttacking)
 			{
-				player2.hp -= 8.4;
-				player2.knockBack = 5.0f;
-				player2.vy -= 10.0f;
+				enemy.hp -= 8.4;
+				enemy.knockBack = 5.0f;
+				enemy.vy -= 10.0f;
 				PlaySoundMem(soundMediumHit, DX_PLAYTYPE_BACK);
 			}
 			else if (player.isDairAttacking)
 			{
-				player2.hp -= 15;
-				player2.knockBack = 5.0f;
-				player2.vy += 10.0f;
+				enemy.hp -= 15;
+				enemy.knockBack = 5.0f;
+				enemy.vy += 10.0f;
 				PlaySoundMem(soundHeavyHit, DX_PLAYTYPE_BACK);
 			}
 
 			if (!player.isNairAttacking)
 			{
-				player2.knockBackTimer = 10;
-				player2.knockBackDir = (player2.x > player.x) ? 1 : -1;
-				player2.isDamaged = true;
-				player2.damageTimer = 0;
-				player2.frame = 0;
-				player2.state = DAMAGE;
+				enemy.knockBackTimer = 10;
+				enemy.knockBackDir = (enemy.x > player.x) ? 1 : -1;
+				enemy.isDamaged = true;
+				enemy.damageTimer = 0;
+				enemy.frame = 0;
+				enemy.state = DAMAGE;
 				player.airHasHit = true;
 			}
 		}
@@ -892,7 +868,7 @@ void CheckSinglePlayerAttack(Player& player,Player& player2)
 		{
 			if (player.nairHitTimer >= 8)
 			{
-				if (!CheckHitBox(player.attackBox, player2.hurtBox))
+				if (!CheckHitBox(player.attackBox, enemy.hurtBox))
 				{
 					PlaySoundMem(soundSwings, DX_PLAYTYPE_BACK);
 				}
@@ -929,6 +905,19 @@ void CheckSinglePlayerKO(Player& player)
 		player.isDamaged = false;
 		player.isMoving = false;
 		player.isCrouching = false;
+
+		player.isAirAttacking = false;
+		player.airAttackActive = false;
+		player.isFairAttacking = false;
+		player.isBairAttacking = false;
+		player.isNairAttacking = false;
+		player.isUairAttacking = false;
+		player.isDairAttacking = false;
+
+		player.isHeavyAttacking = false;
+		player.isFHeavyAttacking = false;
+		player.isUHeavyAttacking = false;
+		player.isDHeavyAttacking = false;
 
 		player.knockBack = 0;
 		player.knockBackTimer = 0;
@@ -1389,79 +1378,74 @@ void UpdateHitBox(void)
 // 当たり判定の描画
 void DrawHitBox(void)
 {
-	// プレイヤー1の食らい判定
-	DrawBox((int)player1.hurtBox.left, (int)player1.hurtBox.top, (int)player1.hurtBox.right, (int)player1.hurtBox.bottom, GetColor(0, 128, 255), FALSE);
-	// プレイヤー2の食らい判定
-	DrawBox((int)player2.hurtBox.left, (int)player2.hurtBox.top, (int)player2.hurtBox.right, (int)player2.hurtBox.bottom, GetColor(255, 0, 0), FALSE);
-	if (player1.attackActive || player1.airAttackActive)
-	{
-		// プレイヤー1の攻撃判定
-		DrawBox((int)player1.attackBox.left, (int)player1.attackBox.top, (int)player1.attackBox.right, (int)player1.attackBox.bottom, GetColor(128, 255, 128), FALSE);
-	}
-	if (player2.attackActive || player2.airAttackActive)
-	{
-		// プレイヤー2の攻撃判定
-		DrawBox((int)player2.attackBox.left, (int)player2.attackBox.top, (int)player2.attackBox.right, (int)player2.attackBox.bottom, GetColor(128, 255, 128), FALSE);
-	}
+	//// プレイヤー1の食らい判定
+	//DrawBox((int)player1.hurtBox.left, (int)player1.hurtBox.top, (int)player1.hurtBox.right, (int)player1.hurtBox.bottom, GetColor(0, 128, 255), FALSE);
+	//// プレイヤー2の食らい判定
+	//DrawBox((int)player2.hurtBox.left, (int)player2.hurtBox.top, (int)player2.hurtBox.right, (int)player2.hurtBox.bottom, GetColor(255, 0, 0), FALSE);
+	//if (player1.attackActive || player1.airAttackActive)
+	//{
+	//	// プレイヤー1の攻撃判定
+	//	DrawBox((int)player1.attackBox.left, (int)player1.attackBox.top, (int)player1.attackBox.right, (int)player1.attackBox.bottom, GetColor(128, 255, 128), FALSE);
+	//}
+	//if (player2.attackActive || player2.airAttackActive)
+	//{
+	//	// プレイヤー2の攻撃判定
+	//	DrawBox((int)player2.attackBox.left, (int)player2.attackBox.top, (int)player2.attackBox.right, (int)player2.attackBox.bottom, GetColor(128, 255, 128), FALSE);
+	//}
 }
 
+// プレイヤーの状態に応じて画像を取得
+int GetPlayerGraph(Player& player, bool isPlayer1)
+{
+	switch (player.state)
+	{
+	case KO:			return isPlayer1 ? imgKO1 : imgKO2;
+	case WALK:			return isPlayer1 ? imgWalk1 : imgWalk2;
+	case CROUCH:		return isPlayer1 ? imgCrouch1 : imgCrouch2;
+	case FAIR:			return isPlayer1 ? imgFair1 : imgFair2;
+	case BAIR:			return isPlayer1 ? imgBair1 : imgBair2;
+	case NAIR:			return isPlayer1 ? imgNair1 : imgNair2;
+	case UAIR:			return isPlayer1 ? imgUair1 : imgUair2;
+	case DAIR:			return isPlayer1 ? imgDair1 : imgDair2;
+	case JUMP:			return isPlayer1 ? imgJump1 : imgJump2;
+	case LIGHT_ATTACK:	return isPlayer1 ? imgLightAttack1 : imgLightAttack2;
+	case FHEAVY_ATTACK:	return isPlayer1 ? imgFHeavyAttack1 : imgFHeavyAttack2;
+	case UHEAVY_ATTACK:	return isPlayer1 ? imgUHeavyAttack1 : imgUHeavyAttack2;
+	case DHEAVY_ATTACK:	return isPlayer1 ? imgDHeavyAttack1 : imgDHeavyAttack2;
+	case DAMAGE:		return isPlayer1 ? imgDamage1 : imgDamage2;
+
+	default:			return isPlayer1 ? imgIdle1 : imgIdle2;
+	}
+}
+// 1人分のプレイヤーの描画
+void DrawSinglePlayer(Player& player, bool isPlayer1)
+{
+	int graph = GetPlayerGraph(player, isPlayer1);
+
+	int frame = (player.state == CROUCH) ? 0 : player.frame;
+	DrawRectGraph((int)player.x - 32, (int)player.y - 64, frame * 64, 0, 64, 64, graph, TRUE, !player.isFacingRight);
+}
 // プレイヤーの描画
 void DrawPlayer(void)
 {
-	int graph1 = imgIdle1;
-	int graph2 = imgIdle2;
+	DrawSinglePlayer(player1, true);
+	DrawSinglePlayer(player2, false);
+}
 
-	if (player1.state == KO) { graph1 = imgKO1; }
-	else if (player1.state == WALK) { graph1 = imgWalk1; }
-	else if (player1.state == CROUCH) { graph1 = imgCrouch1; }
-	else if (player1.state == FAIR) { graph1 = imgFair1; }
-	else if (player1.state == BAIR) { graph1 = imgBair1; }
-	else if (player1.state == NAIR) { graph1 = imgNair1; }
-	else if (player1.state == UAIR) { graph1 = imgUair1; }
-	else if (player1.state == DAIR) { graph1 = imgDair1; }
-	else if (player1.state == JUMP) { graph1 = imgJump1; }
-	else if (player1.state == LIGHT_ATTACK) { graph1 = imgLightAttack1; }
-	else if (player1.state == FHEAVY_ATTACK) { graph1 = imgFHeavyAttack1; }
-	else if (player1.state == UHEAVY_ATTACK) { graph1 = imgUHeavyAttack1; }
-	else if (player1.state == DHEAVY_ATTACK) { graph1 = imgDHeavyAttack1; }
-	else if (player1.state == DAMAGE) { graph1 = imgDamage1; }
+// 1人分のHP描画
+void DrawSinglePlayerHP(Player& player, int x, const char* playerName, int color)
+{
+	DrawFormatString(x, 30, GetColor(255, 255, 255), "%s HP:%.1f",playerName, player.hp);
+	DrawBox(x, 55, x+200, 75, GetColor(80, 80, 80), TRUE);
+	DrawBox(x, 55, x + static_cast<int>(200 * player.hp / 100.0f), 75, color, TRUE);
 
-	if (player2.state == KO) { graph2 = imgKO2; }
-	else if (player2.state == WALK) { graph2 = imgWalk2; }
-	else if (player2.state == CROUCH) { graph2 = imgCrouch2; }
-	else if (player2.state == FAIR) { graph2 = imgFair2; }
-	else if (player2.state == BAIR) { graph2 = imgBair2; }
-	else if (player2.state == NAIR) { graph2 = imgNair2; }
-	else if (player2.state == UAIR) { graph2 = imgUair2; }
-	else if (player2.state == DAIR) { graph2 = imgDair2; }
-	else if (player2.state == JUMP) { graph2 = imgJump2; }
-	else if (player2.state == LIGHT_ATTACK) { graph2 = imgLightAttack2; }
-	else if (player2.state == FHEAVY_ATTACK) { graph2 = imgFHeavyAttack2; }
-	else if (player2.state == UHEAVY_ATTACK) { graph2 = imgUHeavyAttack2; }
-	else if (player2.state == DHEAVY_ATTACK) { graph2 = imgDHeavyAttack2; }
-	else if (player2.state == DAMAGE) { graph2 = imgDamage2; }
-
-	// プレイヤー1の描画
-	int frame1 = (player1.state == CROUCH) ? 0 : player1.frame;
-	DrawRectGraph((int)player1.x - 32, (int)player1.y - 64, frame1 * 64, 0, 64, 64, graph1, TRUE, !player1.isFacingRight);
-
-	// プレイヤー2の描画
-	int frame2 = (player2.state == CROUCH) ? 0 : player2.frame;
-	DrawRectGraph((int)player2.x - 32, (int)player2.y - 64, frame2 * 64, 0, 64, 64, graph2, TRUE, !player2.isFacingRight);
 }
 
 // HPの描画
 void DrawPlayerHP(void)
 {
-	// プレイヤー1
-	DrawFormatString(50, 30, GetColor(255, 255, 255), "P1 HP:%.1f", player1.hp);
-	DrawBox(50, 55, 250, 75, GetColor(80, 80, 80), TRUE);
-	DrawBox(50, 55, 50 + static_cast<int>(200 * player1.hp / 100.0f), 75, GetColor(0, 200, 255), TRUE);
-
-	// プレイヤー2
-	DrawFormatString(710, 30, GetColor(255, 255, 255), "P2 HP:%.1f", player2.hp);
-	DrawBox(710, 55, 910, 75, GetColor(80, 80, 80), TRUE);
-	DrawBox(710, 55, 710 + static_cast<int>(200 * player2.hp / 100.0f), 75, GetColor(255, 80, 80), TRUE);
+	DrawSinglePlayerHP(player1, 50, "Player1", GetColor(0, 200, 255));
+	DrawSinglePlayerHP(player2, 710, "Player2", GetColor(255, 80, 80));
 }
 
 // 勝利メッセージの描画

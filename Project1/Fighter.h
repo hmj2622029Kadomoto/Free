@@ -121,6 +121,7 @@ extern int soundLightHit;
 extern int soundMediumHit;
 extern int soundHeavyHit;
 extern int soundSwings;
+extern int soundJump;
 extern int soundKO;
 extern int soundBGM;
 
@@ -140,6 +141,10 @@ void UpdatePlayer(void);
 void StartGroundAttack(Player& player,int key,int oldKey,int leftKey,int rightKey,int upKey,int downKey);
 // 空中攻撃の開始
 void StartAirAttack(Player& player,int key,int oldKey,int leftKey,int rightKey,int upKey,int downKey);
+// 1人分の地上攻撃時間の更新
+void UpdateSingleGroundAttack(Player& player);
+// 1人分の攻撃判定の有効時間の更新
+void UpdateSingleAttackActive(Player& player);
 // 攻撃処理
 void AttackPlayer(void);
 // 当たり判定の更新
@@ -161,15 +166,21 @@ void DrawHitBox(void);
 // 当たり判定の衝突確認
 bool CheckHitBox(HitBox box1,HitBox box2);
 // 1人分の当たり判定の衝突確認
-void CheckSinglePlayerAttack(Player& player1,Player& player2);
+void CheckSinglePlayerAttack(Player& player,Player& enemy);
 // 当たり判定の衝突確認
 void CheckPlayerAttack(void);
 // 1人分のKO判定
 void CheckSinglePlayerKO(Player& player);
 // KO判定
 void CheckPlayerKO(void);
+// プレイヤーの状態に応じて画像を取得
+int GetPlayerGraph(Player& player, bool isPlayer1);
+// 1人分のプレイヤーの描画
+void DrawSinglePlayer(Player& player, bool isPlayer1);
 // プレイヤーの描画
 void DrawPlayer(void);
+// 1人分のHP描画
+void DrawSinglePlayerHP(Player& player, int x,const char* playerName,int color);
 // HPの描画
 void DrawPlayerHP(void);
 // 勝利メッセージの描画
