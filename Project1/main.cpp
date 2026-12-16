@@ -6,7 +6,7 @@ int APIENTRY WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 	// 定数の定義
 	const int WIDTH = 960, HEIGHT = 640; // ウィンドウの幅と高さのピクセル数
 	const int GRAY = GetColor(128, 128, 128); // よく使う色を定義
-
+	const int FPS = 60;
 	SetWindowText("格闘ゲーム"); // ウィンドウのタイトル
 	SetGraphMode(WIDTH, HEIGHT, 32); // ウィンドウの大きさとカラービット数の指定
 	ChangeWindowMode(TRUE); // ウィンドウモードで起動
@@ -44,7 +44,7 @@ int APIENTRY WinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE hPrevInstance,
 
 
 		ScreenFlip(); // 裏画面の内容を表画面に反映させる
-		WaitTimer(16); // 一定時間待つ
+		WaitTimer(1000/FPS); // 一定時間待つ
 		if (ProcessMessage() == -1) { break; }
 		if (CheckHitKey(KEY_INPUT_ESCAPE) == 1) { break; }
 	}

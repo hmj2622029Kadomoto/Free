@@ -1,5 +1,6 @@
 #pragma once
 #include "DxLib.h"
+#include "Vector2.h"
 
 enum PlayerState
 {
@@ -31,8 +32,10 @@ struct Player
 {
 	float x;
 	float y;
+	Vector2 position;
 	float vx;
 	float vy;
+	Vector2 velocity;
 	float knockBack; // ノックバックの強さ
 	float hp; // キャラクターのHP
 	
