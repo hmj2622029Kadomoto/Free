@@ -54,45 +54,45 @@ int soundBGM;
 // プレイヤー画像の読み込み
 void LoadPlayerGraph(void)
 {
-	imgIdle1 = LoadGraph("新しいフォルダー/Player_Fighter_Idle.png");
-	imgWalk1 = LoadGraph("新しいフォルダー/Player_Fighter_Walk.png");
-	imgCrouch1 = LoadGraph("新しいフォルダー/Player_Fighter_Crouch.png");
-	imgJump1 = LoadGraph("新しいフォルダー/Player_Fighter_Jump.png");
-	imgLightAttack1 = LoadGraph("新しいフォルダー/Player_Fighter_LightAttack.png");
-	imgFair1 = LoadGraph("新しいフォルダー/Player_Fighter_FairAttack.png");
-	imgBair1 = LoadGraph("新しいフォルダー/Player_Fighter_BairAttack.png");
-	imgNair1 = LoadGraph("新しいフォルダー/Player_Fighter_NairAttack.png");
-	imgUair1 = LoadGraph("新しいフォルダー/Player_Fighter_UairAttack.png");
-	imgDair1 = LoadGraph("新しいフォルダー/Player_Fighter_DairAttack.png");
-	imgFHeavyAttack1 = LoadGraph("新しいフォルダー/Player_Fighter_FheavyAttack.png");
-	imgUHeavyAttack1 = LoadGraph("新しいフォルダー/Player_Fighter_UheavyAttack.png");
-	imgDHeavyAttack1 = LoadGraph("新しいフォルダー/Player_Fighter_DheavyAttack.png");
-	imgDamage1 = LoadGraph("新しいフォルダー/Player_Fighter_Damage.png");
-	imgKO1 = LoadGraph("新しいフォルダー/Player_Fighter_KO.png");
+	imgIdle1 = LoadGraph("素材/Player_Fighter_Idle.png");
+	imgWalk1 = LoadGraph("素材/Player_Fighter_Walk.png");
+	imgCrouch1 = LoadGraph("素材/Player_Fighter_Crouch.png");
+	imgJump1 = LoadGraph("素材/Player_Fighter_Jump.png");
+	imgLightAttack1 = LoadGraph("素材/Player_Fighter_LightAttack.png");
+	imgFair1 = LoadGraph("素材/Player_Fighter_FairAttack.png");
+	imgBair1 = LoadGraph("素材/Player_Fighter_BairAttack.png");
+	imgNair1 = LoadGraph("素材/Player_Fighter_NairAttack.png");
+	imgUair1 = LoadGraph("素材/Player_Fighter_UairAttack.png");
+	imgDair1 = LoadGraph("素材/Player_Fighter_DairAttack.png");
+	imgFHeavyAttack1 = LoadGraph("素材/Player_Fighter_FheavyAttack.png");
+	imgUHeavyAttack1 = LoadGraph("素材/Player_Fighter_UheavyAttack.png");
+	imgDHeavyAttack1 = LoadGraph("素材/Player_Fighter_DheavyAttack.png");
+	imgDamage1 = LoadGraph("素材/Player_Fighter_Damage.png");
+	imgKO1 = LoadGraph("素材/Player_Fighter_KO.png");
 
-	imgIdle2 = LoadGraph("新しいフォルダー/Player2_Fighter_Idle.png");
-	imgWalk2 = LoadGraph("新しいフォルダー/Player2_Fighter_Walk.png");
-	imgCrouch2 = LoadGraph("新しいフォルダー/Player2_Fighter_Crouch.png");
-	imgJump2 = LoadGraph("新しいフォルダー/Player2_Fighter_Jump.png");
-	imgLightAttack2 = LoadGraph("新しいフォルダー/Player2_Fighter_LightAttack.png");
-	imgFair2 = LoadGraph("新しいフォルダー/Player2_Fighter_FairAttack.png");
-	imgBair2 = LoadGraph("新しいフォルダー/Player2_Fighter_BairAttack.png");
-	imgNair2 = LoadGraph("新しいフォルダー/Player2_Fighter_NairAttack.png");
-	imgUair2 = LoadGraph("新しいフォルダー/Player2_Fighter_UairAttack.png");
-	imgDair2 = LoadGraph("新しいフォルダー/Player2_Fighter_DairAttack.png");
-	imgFHeavyAttack2 = LoadGraph("新しいフォルダー/Player2_Fighter_FheavyAttack.png");
-	imgUHeavyAttack2 = LoadGraph("新しいフォルダー/Player2_Fighter_UheavyAttack.png");
-	imgDHeavyAttack2 = LoadGraph("新しいフォルダー/Player2_Fighter_DheavyAttack.png");
-	imgDamage2 = LoadGraph("新しいフォルダー/Player2_Fighter_Damage.png");
-	imgKO2 = LoadGraph("新しいフォルダー/Player2_Fighter_KO.png");
+	imgIdle2 = LoadGraph("素材/Player2_Fighter_Idle.png");
+	imgWalk2 = LoadGraph("素材/Player2_Fighter_Walk.png");
+	imgCrouch2 = LoadGraph("素材/Player2_Fighter_Crouch.png");
+	imgJump2 = LoadGraph("素材/Player2_Fighter_Jump.png");
+	imgLightAttack2 = LoadGraph("素材/Player2_Fighter_LightAttack.png");
+	imgFair2 = LoadGraph("素材/Player2_Fighter_FairAttack.png");
+	imgBair2 = LoadGraph("素材/Player2_Fighter_BairAttack.png");
+	imgNair2 = LoadGraph("素材/Player2_Fighter_NairAttack.png");
+	imgUair2 = LoadGraph("素材/Player2_Fighter_UairAttack.png");
+	imgDair2 = LoadGraph("素材/Player2_Fighter_DairAttack.png");
+	imgFHeavyAttack2 = LoadGraph("素材/Player2_Fighter_FheavyAttack.png");
+	imgUHeavyAttack2 = LoadGraph("素材/Player2_Fighter_UheavyAttack.png");
+	imgDHeavyAttack2 = LoadGraph("素材/Player2_Fighter_DheavyAttack.png");
+	imgDamage2 = LoadGraph("素材/Player2_Fighter_Damage.png");
+	imgKO2 = LoadGraph("素材/Player2_Fighter_KO.png");
 
-	soundLightHit = LoadSoundMem("新しいフォルダー/AS_861213_ボグッ（殴る音・弱）.mp3");
-	soundMediumHit = LoadSoundMem("新しいフォルダー/AS_861223_ビシィッ（殴る音・中）.mp3");
-	soundHeavyHit = LoadSoundMem("新しいフォルダー/AS_861228_ドカァッ（殴る音・強）.mp3");
-	soundSwings = LoadSoundMem("新しいフォルダー/AS_10635_フォンッ！（空振り音）.mp3");
-	soundJump = LoadSoundMem("新しいフォルダー/AS_807568_ザザッ（砂地で着地やジャンプ音に）.mp3");
-	soundKO = LoadSoundMem("新しいフォルダー/AS_1081680_B.タカタタッタター！！！.mp3");
-	soundBGM = LoadSoundMem("新しいフォルダー/AS_1680664_怒りと闘争心を煽るギター_ハードロック.wav");
+	soundLightHit = LoadSoundMem("素材/AS_861213_ボグッ（殴る音・弱）.mp3");
+	soundMediumHit = LoadSoundMem("素材/AS_861223_ビシィッ（殴る音・中）.mp3");
+	soundHeavyHit = LoadSoundMem("素材/AS_861228_ドカァッ（殴る音・強）.mp3");
+	soundSwings = LoadSoundMem("素材/AS_10635_フォンッ！（空振り音）.mp3");
+	soundJump = LoadSoundMem("素材/AS_807568_ザザッ（砂地で着地やジャンプ音に）.mp3");
+	soundKO = LoadSoundMem("素材/AS_1081680_B.タカタタッタター！！！.mp3");
+	soundBGM = LoadSoundMem("素材/AS_1680664_怒りと闘争心を煽るギター_ハードロック.wav");
 }
 
 // プレイヤー画像の開放
@@ -142,11 +142,7 @@ void DeletePlayerGraph(void)
 // 1人分のプレイヤー初期化
 void InitSinglePlayer(Player& player, float x)
 {
-	player.x = x;
-	player.y = 520;
 	player.position.Set(x, 520);
-	player.vx = 5;
-	player.vy = 0.0f;
 	player.velocity.Set(5, 0.0f);
 	player.hp = 100;
 	player.frame = 0;
@@ -220,14 +216,11 @@ void MoveSinglePlayer(Player& player, int leftKey, int rightKey, int crouchKey, 
 	// プレイヤー1の移動
 	if (!player.isAttacking && !player.isDamaged && !player.isKO && !player.isCrouching)
 	{
-		player.x += dir * player.vx;
 		player.position.X(player.position.X() + dir * player.velocity.X());
 	}
 
 	// 画面外に出ないようにする
-	if (player.x < 32) { player.x = 32; }
 	if (player.position.X()< 32) { player.position.X(32); }
-	if (player.x > 928) { player.x = 928; }
 	if (player.position.X()> 928) { player.position.X(928); }
 
 	// 移動状態の更新
@@ -525,7 +518,7 @@ void StartGroundAttack(Player& player, int key, int oldKey, int leftKey, int rig
 void StartAirAttack(Player& player, int key, int oldKey, int leftKey, int rightKey, int upKey, int downKey)
 {
 	// 空中攻撃できる状態か確認
-	if (!key || oldKey || !player.isJumping || player.isAirAttacking || player.hasAirAttacked || player.isKO || player.isDamaged)
+	if (!key || oldKey || !player.isJumping || player.isAirAttacking || player.isKO || player.isDamaged)
 	{
 		return;
 	}
@@ -664,15 +657,13 @@ void UpdateSingleKnockBack(Player& player)
 {
 	if (player.knockBackTimer > 0)
 	{
-		player.x += player.knockBack * player.knockBackDir;
+		player.position.X(player.position.X()+player.knockBack * player.knockBackDir);
 		player.knockBack *= 0.75f;
 		player.knockBackTimer--;
 	}
 
 	// 画面外に出ないようにする
-	if (player.x < 32) { player.x = 32; }
 	if (player.position.X() < 32) { player.position.X(32); }
-	if (player.x > 928) { player.x = 928; }
 	if (player.position.X() > 928) { player.position.X(928); }
 }
 // ノックバックの更新
@@ -690,7 +681,6 @@ void JumpSinglePlayer(Player& player, int jumpKey, int pad)
 		if (CheckHitKey(jumpKey) | (GetJoypadInputState(pad) & PAD_INPUT_X))
 		{
 			player.isJumping = true;
-			player.vy = -12.0f;
 			player.velocity.Y(-12.0f);
 			PlaySoundMem(soundJump, DX_PLAYTYPE_BACK);
 			player.frame = 0;
@@ -718,17 +708,12 @@ void UpdateSingleJump(Player& player)
 
 	if (player.isJumping)
 	{
-		player.vy += gravity;
-		player.position.Y(player.velocity.Y() + gravity);
-		player.y += player.vy;
+		player.velocity.Y(player.velocity.Y() + gravity);
 		player.position.Y(player.position.Y() + player.velocity.Y());
 
-		if (player.y >= groundY)
 		if (player.position.Y() >= groundY)
 		{
-			player.y = groundY;
 			player.position.Y(groundY);
-			player.vy = 0.0f;
 			player.velocity.Y(0.0f);
 			PlaySoundMem(soundJump, DX_PLAYTYPE_BACK);
 			player.isJumping = false;
@@ -784,8 +769,7 @@ void CheckSinglePlayerAttack(Player& player,Player& enemy)
 				enemy.hp -= 6.6;
 				enemy.knockBack = 5.0f;
 				enemy.isJumping = true;
-				enemy.vy -= 10.0f;
-				player.position.Y(player.velocity.Y() - 10.0f);
+				enemy.velocity.Y(enemy.velocity.Y() - 10.0f);
 				PlaySoundMem(soundMediumHit, DX_PLAYTYPE_BACK);
 			}
 			else if (player.isDHeavyAttacking)
@@ -801,7 +785,6 @@ void CheckSinglePlayerAttack(Player& player,Player& enemy)
 				PlaySoundMem(soundMediumHit, DX_PLAYTYPE_BACK);
 			}
 			enemy.knockBackTimer = 10;
-			enemy.knockBackDir = (enemy.x > player.x) ? 1 : -1;
 			enemy.knockBackDir = (enemy.position.X() > player.position.X()) ? 1 : -1;
 			enemy.isDamaged = true;
 			enemy.damageTimer = 0;
@@ -821,9 +804,9 @@ void CheckSinglePlayerAttack(Player& player,Player& enemy)
 				{
 					enemy.hp -= 3.3;
 					enemy.knockBack = 3.0f;
+					enemy.velocity.Y(enemy.velocity.Y() - 0.5f);
 					PlaySoundMem(soundLightHit, DX_PLAYTYPE_BACK);
 					enemy.knockBackTimer = 10;
-					enemy.knockBackDir = (enemy.x > player.x) ? 1 : -1;
 					enemy.knockBackDir = (enemy.position.X() > player.position.X()) ? 1 : -1;
 					enemy.isDamaged = true;
 					enemy.damageTimer = 0;
@@ -850,16 +833,15 @@ void CheckSinglePlayerAttack(Player& player,Player& enemy)
 			{
 				enemy.hp -= 8.4;
 				enemy.knockBack = 5.0f;
-				enemy.vy -= 10.0f;
-				player.position.Y(player.velocity.Y() - 10.0f);
+				enemy.isJumping = true;
+				enemy.velocity.Y(enemy.velocity.Y() - 10.0f);
 				PlaySoundMem(soundMediumHit, DX_PLAYTYPE_BACK);
 			}
 			else if (player.isDairAttacking)
 			{
-				enemy.hp -= 15;
+				enemy.hp -= 11.2;
 				enemy.knockBack = 5.0f;
-				enemy.vy += 10.0f;
-				player.position.Y(player.velocity.Y() + 10.0f);
+				enemy.velocity.Y(enemy.velocity.Y() + 10.0f);
 				PlaySoundMem(soundHeavyHit, DX_PLAYTYPE_BACK);
 			}
 
@@ -966,27 +948,17 @@ void CheckPlayerKO(void)
 void UpdateHitBox(void)
 {
 	// プレイヤー1の食らい判定
-	player1.hurtBox.left = player1.x - 20;
 	player1.hurtBox.left = player1.position.X() - 20;
-	player1.hurtBox.right = player1.x + 20;
 	player1.hurtBox.right = player1.position.X() + 20;
-	if (player1.isCrouching) { player1.hurtBox.top = player1.y - 40; }
-	else { player1.hurtBox.top = player1.y - 64; }
 	if (player1.isCrouching) { player1.hurtBox.top = player1.position.Y() - 40; }
 	else { player1.hurtBox.top = player1.position.Y() - 64; }
-	player1.hurtBox.bottom = player1.y;
 	player1.hurtBox.bottom = player1.position.Y();
 
 	// プレイヤー2の食らい判定
-	player2.hurtBox.left = player2.x - 20;
 	player2.hurtBox.left = player2.position.X() - 20;
-	player2.hurtBox.right = player2.x + 20;
 	player2.hurtBox.right = player2.position.X() + 20;
-	if (player2.isCrouching) { player2.hurtBox.top = player2.y - 40; }
-	else { player2.hurtBox.top = player2.y - 64; }
 	if (player2.isCrouching) { player2.hurtBox.top = player2.position.Y() - 40; }
 	else { player2.hurtBox.top = player2.position.Y() - 64; }
-	player2.hurtBox.bottom = player2.y;
 	player2.hurtBox.bottom = player2.position.Y();
 
 	// プレイヤー1の攻撃判定
@@ -994,7 +966,6 @@ void UpdateHitBox(void)
 	{
 		float width;
 		float height;
-		float centerY = player1.y - 20;
 		float centerY = player1.position.Y() - 20;
 
 		if (player1.isUHeavyAttacking)
@@ -1009,46 +980,30 @@ void UpdateHitBox(void)
 			}
 			if (player1.frame == 1)
 			{
-				player1.attackBox.left = player1.x + offsetX - width / 2;
 				player1.attackBox.left = player1.position.X() + offsetX - width / 2;
-				player1.attackBox.right = player1.x + offsetX + width / 2;
 				player1.attackBox.right = player1.position.X() + offsetX + width / 2;
-				player1.attackBox.top = player1.y - offsetY - height / 2;
 				player1.attackBox.top = player1.position.Y() - offsetY - height / 2;
-				player1.attackBox.bottom = player1.y - offsetY + height / 2;
 				player1.attackBox.bottom = player1.position.Y() - offsetY + height / 2;
 			}
 			else if (player1.frame == 2)
 			{
-				player1.attackBox.left = player1.x + offsetX - width / 2;
 				player1.attackBox.left = player1.position.X() + offsetX - width / 2;
-				player1.attackBox.right = player1.x + offsetX + width / 2;
 				player1.attackBox.right = player1.position.X() + offsetX + width / 2;
-				player1.attackBox.top = player1.y - 30.0f - offsetY - height / 2;
 				player1.attackBox.top = player1.position.Y() - 30.0f - offsetY - height / 2;
-				player1.attackBox.bottom = player1.y - 30.0f - offsetY + height / 2;
 				player1.attackBox.bottom = player1.position.Y() - 30.0f - offsetY + height / 2;
 			}
 			else if (player1.frame == 3)
 			{
-				player1.attackBox.left = player1.x - offsetX - width / 2;
 				player1.attackBox.left = player1.position.X() - offsetX - width / 2;
-				player1.attackBox.right = player1.x - offsetX + width / 2;
 				player1.attackBox.right = player1.position.X() - offsetX + width / 2;
-				player1.attackBox.top = player1.y - 30.0f - offsetY - height / 2;
 				player1.attackBox.top = player1.position.Y() - 30.0f - offsetY - height / 2;
-				player1.attackBox.bottom = player1.y - 30.0f - offsetY + height / 2;
 				player1.attackBox.bottom = player1.position.Y() - 30.0f - offsetY + height / 2;
 			}
 			else if (player1.frame == 4)
 			{
-				player1.attackBox.left = player1.x - offsetX - width / 2;
 				player1.attackBox.left = player1.position.X() - offsetX - width / 2;
-				player1.attackBox.right = player1.x - offsetX + width / 2;
 				player1.attackBox.right = player1.position.X() - offsetX + width / 2;
-				player1.attackBox.top = player1.y - offsetY - height / 2;
 				player1.attackBox.top = player1.position.Y() - offsetY - height / 2;
-				player1.attackBox.bottom = player1.y - offsetY + height / 2;
 				player1.attackBox.bottom = player1.position.Y() - offsetY + height / 2;
 			}
 		}
@@ -1062,12 +1017,8 @@ void UpdateHitBox(void)
 			{
 				offsetX *= -1;
 			}
-			player1.attackBox.left = player1.x + offsetX - width / 2;
 			player1.attackBox.left = player1.position.X() + offsetX - width / 2;
-			player1.attackBox.right = player1.x + offsetX + width / 2;
 			player1.attackBox.right = player1.position.X() + offsetX + width / 2;
-			player1.attackBox.top = player1.y - offsetY - height / 2;
-			player1.attackBox.bottom = player1.y - offsetY + height / 2;
 			player1.attackBox.top = player1.position.Y() - offsetY - height / 2;
 			player1.attackBox.bottom = player1.position.Y() - offsetY + height / 2;
 		}
@@ -1081,13 +1032,9 @@ void UpdateHitBox(void)
 			{
 				offsetX *= -1;
 			}
-			player1.attackBox.left = player1.x + offsetX - width / 2;
 			player1.attackBox.left = player1.position.X() + offsetX - width / 2;
-			player1.attackBox.right = player1.x + offsetX + width / 2;
 			player1.attackBox.right = player1.position.X() + offsetX + width / 2;
-			player1.attackBox.top = player1.y - offsetY - height / 2;
 			player1.attackBox.top = player1.position.Y() - offsetY - height / 2;
-			player1.attackBox.bottom = player1.y - offsetY + height / 2;
 			player1.attackBox.bottom = player1.position.Y() - offsetY + height / 2;
 		}
 		else
@@ -1100,13 +1047,9 @@ void UpdateHitBox(void)
 			{
 				offsetX *= -1;
 			}
-			player1.attackBox.left = player1.x + offsetX - width / 2;
 			player1.attackBox.left = player1.position.X() + offsetX - width / 2;
-			player1.attackBox.right = player1.x + offsetX + width / 2;
 			player1.attackBox.right = player1.position.X() + offsetX + width / 2;
-			player1.attackBox.top = player1.y - offsetY - height / 2;
 			player1.attackBox.top = player1.position.Y() - offsetY - height / 2;
-			player1.attackBox.bottom = player1.y - offsetY + height / 2;
 			player1.attackBox.bottom = player1.position.Y() - offsetY + height / 2;
 		}
 	}
@@ -1115,27 +1058,21 @@ void UpdateHitBox(void)
 	{
 		float width;
 		float height;
-		float centerY = player1.y - 20;
 		float centerY = player1.position.Y() - 20;
 
 		if (player1.isNairAttacking)
 		{
 			width = 40.0f;
 			height = 40.0f;
-			centerY = player1.y - 32;
 			centerY = player1.position.Y() - 32;
 			if (player1.isFacingRight)
 			{
-				player1.attackBox.left = player1.x;
 				player1.attackBox.left = player1.position.X();
-				player1.attackBox.right = player1.x + width;
 				player1.attackBox.right = player1.position.X() + width;
 			}
 			else
 			{
-				player1.attackBox.left = player1.x - width;
 				player1.attackBox.left = player1.position.X() - width;
-				player1.attackBox.right = player1.x;
 				player1.attackBox.right = player1.position.X();
 			}
 			player1.attackBox.top = centerY - height / 2;
@@ -1153,44 +1090,30 @@ void UpdateHitBox(void)
 			}
 			if (player1.frame == 2)
 			{
-				player1.attackBox.left = player1.x + offsetX - width / 2;
 				player1.attackBox.left = player1.position.X() + offsetX - width / 2;
-				player1.attackBox.right = player1.x + offsetX + width / 2;
 				player1.attackBox.right = player1.position.X() + offsetX + width / 2;
-				player1.attackBox.top = player1.y - offsetY - height / 2;
 				player1.attackBox.top = player1.position.Y() - offsetY - height / 2;
-				player1.attackBox.bottom = player1.y - offsetY + height / 2;
 				player1.attackBox.bottom = player1.position.Y() - offsetY + height / 2;
 			}
 			else if (player1.frame == 3)
 			{
-				player1.attackBox.left = player1.x + offsetX - width / 2;
 				player1.attackBox.left = player1.position.X() + offsetX - width / 2;
-				player1.attackBox.right = player1.x + offsetX + width / 2;
 				player1.attackBox.right = player1.position.X() + offsetX + width / 2;
 				player1.attackBox.top = player1.position.Y() - 30.0f - offsetY - height / 2;
 				player1.attackBox.bottom = player1.position.Y() - 30.0f - offsetY + height / 2;
 			}
 			else if (player1.frame == 4)
 			{
-				player1.attackBox.left = player1.x - offsetX - width / 2;
 				player1.attackBox.left = player1.position.X() + offsetX - width / 2;
-				player1.attackBox.right = player1.x - offsetX + width / 2;
 				player1.attackBox.right = player1.position.X() - offsetX + width / 2;
-				player1.attackBox.top = player1.y - 30.0f - offsetY - height / 2;
 				player1.attackBox.top = player1.position.Y() - 30.0f - offsetY - height / 2;
-				player1.attackBox.bottom = player1.y - 30.0f - offsetY + height / 2;
 				player1.attackBox.bottom = player1.position.Y() - 30.0f - offsetY + height / 2;
 			}
 			else if (player1.frame == 5)
 			{
-				player1.attackBox.left = player1.x - offsetX - width / 2;
 				player1.attackBox.left = player1.position.X() - offsetX - width / 2;
-				player1.attackBox.right = player1.x - offsetX + width / 2;
 				player1.attackBox.right = player1.position.X() - offsetX + width / 2;
-				player1.attackBox.top = player1.y -  offsetY - height / 2;
 				player1.attackBox.top = player1.position.Y() -  offsetY - height / 2;
-				player1.attackBox.bottom = player1.y - offsetY + height / 2;
 				player1.attackBox.bottom = player1.position.Y() - offsetY + height / 2;
 			}
 		}
@@ -1206,24 +1129,16 @@ void UpdateHitBox(void)
 			}
 			if (player1.frame == 2)
 			{
-				player1.attackBox.left = player1.x + offsetX - width / 2;
 				player1.attackBox.left = player1.position.X() + offsetX - width / 2;
-				player1.attackBox.right = player1.x + offsetX + width / 2;
 				player1.attackBox.right = player1.position.X() + offsetX + width / 2;
-				player1.attackBox.top = player1.y - offsetY - height / 2;
 				player1.attackBox.top = player1.position.Y() - offsetY - height / 2;
-				player1.attackBox.bottom = player1.y - offsetY + height / 2;
 				player1.attackBox.bottom = player1.position.Y() - offsetY + height / 2;
 			}
 			else if (player1.frame == 3)
 			{
-				player1.attackBox.left = player1.x - offsetX - width / 2;
 				player1.attackBox.left = player1.position.X() - offsetX - width / 2;
-				player1.attackBox.right = player1.x - offsetX + width / 2;
 				player1.attackBox.right = player1.position.X() - offsetX + width / 2;
-				player1.attackBox.top = player1.y - offsetY - height / 2;
 				player1.attackBox.top = player1.position.Y() - offsetY - height / 2;
-				player1.attackBox.bottom = player1.y - offsetY + height / 2;
 				player1.attackBox.bottom = player1.position.Y() - offsetY + height / 2;
 			}
 		}
@@ -1239,16 +1154,12 @@ void UpdateHitBox(void)
 			}
 			if (attackRight)
 			{
-				player1.attackBox.left = player1.x + 10;
 				player1.attackBox.left = player1.position.X() + 10;
-				player1.attackBox.right = player1.x + width;
 				player1.attackBox.right = player1.position.X() + width;
 			}
 			else
 			{
-				player1.attackBox.left = player1.x - width;
 				player1.attackBox.left = player1.position.X() - width;
-				player1.attackBox.right = player1.x - 10;
 				player1.attackBox.right = player1.position.X() - 10;
 			}
 			player1.attackBox.top = centerY - height / 2;
@@ -1261,7 +1172,6 @@ void UpdateHitBox(void)
 	{
 		float width;
 		float height;
-		float centerY = player2.y - 20;
 		float centerY = player2.position.Y() - 20;
 
 		if (player2.isUHeavyAttacking)
@@ -1277,47 +1187,31 @@ void UpdateHitBox(void)
 			if (player2.frame == 1)
 			{
 
-				player2.attackBox.left = player2.x + offsetX - width / 2;
 				player2.attackBox.left = player2.position.X() + offsetX - width / 2;
-				player2.attackBox.right = player2.x + offsetX + width / 2;
 				player2.attackBox.right = player2.position.X() + offsetX + width / 2;
 
-				player2.attackBox.top = player2.y - offsetY - height / 2;
 				player2.attackBox.top = player2.position.Y() - offsetY - height / 2;
-				player2.attackBox.bottom = player2.y - offsetY + height / 2;
 				player2.attackBox.bottom = player2.position.Y() - offsetY + height / 2;
 			}
 			else if (player2.frame == 2)
 			{
-				player2.attackBox.left = player2.x + offsetX - width / 2;
 				player2.attackBox.left = player2.position.X() + offsetX - width / 2;
-				player2.attackBox.right = player2.x + offsetX + width / 2;
 				player2.attackBox.right = player2.position.X() + offsetX + width / 2;
-				player2.attackBox.top = player2.y - 30.0f - offsetY - height / 2;
 				player2.attackBox.top = player2.position.Y() - 30.0f - offsetY - height / 2;
-				player2.attackBox.bottom = player2.y - 30.0f - offsetY + height / 2;
 				player2.attackBox.bottom = player2.position.Y() - 30.0f - offsetY + height / 2;
 			}
 			else if (player2.frame == 3)
 			{
-				player2.attackBox.left = player2.x - offsetX - width / 2;
 				player2.attackBox.left = player2.position.X() - offsetX - width / 2;
-				player2.attackBox.right = player2.x - offsetX + width / 2;
 				player2.attackBox.right = player2.position.X() - offsetX + width / 2;
-				player2.attackBox.top = player2.y - 30.0f - offsetY - height / 2;
 				player2.attackBox.top = player2.position.Y() - 30.0f - offsetY - height / 2;
-				player2.attackBox.bottom = player2.y - 30.0f - offsetY + height / 2;
 				player2.attackBox.bottom = player2.position.Y() - 30.0f - offsetY + height / 2;
 			}
 			else if (player2.frame == 4)
 			{
-				player2.attackBox.left = player2.x - offsetX - width / 2;
 				player2.attackBox.left = player2.position.X() - offsetX - width / 2;
-				player2.attackBox.right = player2.x - offsetX + width / 2;
 				player2.attackBox.right = player2.position.X() - offsetX + width / 2;
-				player2.attackBox.top = player2.y - offsetY - height / 2;
 				player2.attackBox.top = player2.position.Y() - offsetY - height / 2;
-				player2.attackBox.bottom = player2.y - offsetY + height / 2;
 				player2.attackBox.bottom = player2.position.Y() - offsetY + height / 2;
 			}
 		}
@@ -1331,13 +1225,9 @@ void UpdateHitBox(void)
 			{
 				offsetX *= -1;
 			}
-			player2.attackBox.left = player2.x + offsetX - width / 2;
 			player2.attackBox.left = player2.position.X() + offsetX - width / 2;
-			player2.attackBox.right = player2.x + offsetX + width / 2;
 			player2.attackBox.right = player2.position.X() + offsetX + width / 2;
-			player2.attackBox.top = player2.y - offsetY - height / 2;
 			player2.attackBox.top = player2.position.Y() - offsetY - height / 2;
-			player2.attackBox.bottom = player2.y - offsetY + height / 2;
 			player2.attackBox.bottom = player2.position.Y() - offsetY + height / 2;
 		}
 		else if (player2.isFHeavyAttacking)
@@ -1350,13 +1240,9 @@ void UpdateHitBox(void)
 			{
 				offsetX *= -1;
 			}
-			player2.attackBox.left = player2.x + offsetX - width / 2;
 			player2.attackBox.left = player2.position.X() + offsetX - width / 2;
-			player2.attackBox.right = player2.x + offsetX + width / 2;
 			player2.attackBox.right = player2.position.X() + offsetX + width / 2;
-			player2.attackBox.top = player2.y - offsetY - height / 2;
 			player2.attackBox.top = player2.position.Y() - offsetY - height / 2;
-			player2.attackBox.bottom = player2.y - offsetY + height / 2;
 			player2.attackBox.bottom = player2.position.Y() - offsetY + height / 2;
 		}
 		else
@@ -1369,13 +1255,9 @@ void UpdateHitBox(void)
 			{
 				offsetX *= -1;
 			}
-			player2.attackBox.left = player2.x + offsetX - width / 2;
 			player2.attackBox.left = player2.position.X() + offsetX - width / 2;
-			player2.attackBox.right = player2.x + offsetX + width / 2;
 			player2.attackBox.right = player2.position.X() + offsetX + width / 2;
-			player2.attackBox.top = player2.y - offsetY - height / 2;
 			player2.attackBox.top = player2.position.Y() - offsetY - height / 2;
-			player2.attackBox.bottom = player2.y - offsetY + height / 2;
 			player2.attackBox.bottom = player2.position.Y() - offsetY + height / 2;
 		}
 	}
@@ -1384,27 +1266,21 @@ void UpdateHitBox(void)
 	{
 		float width;
 		float height;
-		float centerY = player2.y - 20;
 		float centerY = player2.position.Y() - 20;
 
 		if (player2.isNairAttacking)
 		{
 			width = 40.0f;
 			height = 40.0f;
-			centerY = player2.y - 32;
 			centerY = player2.position.Y() - 32;
 			if (player2.isFacingRight)
 			{
-				player2.attackBox.left = player2.x;
 				player2.attackBox.left = player2.position.X();
-				player2.attackBox.right = player2.x + width;
 				player2.attackBox.right = player2.position.X() + width;
 			}
 			else
 			{
-				player2.attackBox.left = player2.x - width;
 				player2.attackBox.left = player2.position.X() - width;
-				player2.attackBox.right = player2.x;
 				player2.attackBox.right = player2.position.X();
 			}
 			player2.attackBox.top = centerY - height / 2;
@@ -1422,46 +1298,30 @@ void UpdateHitBox(void)
 			}
 			if (player2.frame == 2)
 			{
-				player2.attackBox.left = player2.x + offsetX - width / 2;
 				player2.attackBox.left = player2.position.X() + offsetX - width / 2;
-				player2.attackBox.right = player2.x + offsetX + width / 2;
 				player2.attackBox.right = player2.position.X() + offsetX + width / 2;
-				player2.attackBox.top = player2.y - offsetY - height / 2;
 				player2.attackBox.top = player2.position.Y() - offsetY - height / 2;
-				player2.attackBox.bottom = player2.y - offsetY + height / 2;
 				player2.attackBox.bottom = player2.position.Y() - offsetY + height / 2;
 			}
 			else if (player2.frame == 3)
 			{
-				player2.attackBox.left = player2.x + offsetX - width / 2;
 				player2.attackBox.left = player2.position.X() + offsetX - width / 2;
-				player2.attackBox.right = player2.x + offsetX + width / 2;
 				player2.attackBox.right = player2.position.X() + offsetX + width / 2;
-				player2.attackBox.top = player2.y - 30.0f - offsetY - height / 2;
 				player2.attackBox.top = player2.position.Y() - 30.0f - offsetY - height / 2;
-				player2.attackBox.bottom = player2.y - 30.0f - offsetY + height / 2;
 				player2.attackBox.bottom = player2.position.Y() - 30.0f - offsetY + height / 2;
 			}
 			else if (player2.frame == 4)
 			{
-				player2.attackBox.left = player2.x - offsetX - width / 2;
 				player2.attackBox.left = player2.position.X() - offsetX - width / 2;
-				player2.attackBox.right = player2.x - offsetX + width / 2;
 				player2.attackBox.right = player2.position.X() - offsetX + width / 2;
-				player2.attackBox.top = player2.y - 30.0f - offsetY - height / 2;
 				player2.attackBox.top = player2.position.Y() - 30.0f - offsetY - height / 2;
-				player2.attackBox.bottom = player2.y - 30.0f - offsetY + height / 2;
 				player2.attackBox.bottom = player2.position.Y() - 30.0f - offsetY + height / 2;
 			}
 			else if (player2.frame == 5)
 			{
-				player2.attackBox.left = player2.x - offsetX - width / 2;
 				player2.attackBox.left = player2.position.X() - offsetX - width / 2;
-				player2.attackBox.right = player2.x - offsetX + width / 2;
 				player2.attackBox.right = player2.position.X() - offsetX + width / 2;
-				player2.attackBox.top = player2.y - offsetY - height / 2;
 				player2.attackBox.top = player2.position.Y() - offsetY - height / 2;
-				player2.attackBox.bottom = player2.y - offsetY + height / 2;
 				player2.attackBox.bottom = player2.position.Y() - offsetY + height / 2;
 			}
 		}
@@ -1477,24 +1337,16 @@ void UpdateHitBox(void)
 			}
 			if (player2.frame == 2)
 			{
-				player2.attackBox.left = player2.x + offsetX - width / 2;
 				player2.attackBox.left = player2.position.X() + offsetX - width / 2;
-				player2.attackBox.right = player2.x + offsetX + width / 2;
 				player2.attackBox.right = player2.position.X() + offsetX + width / 2;
-				player2.attackBox.top = player2.y - offsetY - height / 2;
 				player2.attackBox.top = player2.position.Y() - offsetY - height / 2;
-				player2.attackBox.bottom = player2.y - offsetY + height / 2;
 				player2.attackBox.bottom = player2.position.Y() - offsetY + height / 2;
 			}
 			else if (player2.frame == 3)
 			{
-				player2.attackBox.left = player2.x - offsetX - width / 2;
 				player2.attackBox.left = player2.position.X() - offsetX - width / 2;
-				player2.attackBox.right = player2.x - offsetX + width / 2;
 				player2.attackBox.right = player2.position.X() - offsetX + width / 2;
-				player2.attackBox.top = player2.y - offsetY - height / 2;
 				player2.attackBox.top = player2.position.Y() - offsetY - height / 2;
-				player2.attackBox.bottom = player2.y - offsetY + height / 2;
 				player2.attackBox.bottom = player2.position.Y() - offsetY + height / 2;
 			}
 		}
@@ -1510,16 +1362,12 @@ void UpdateHitBox(void)
 			}
 			if (attackRight)
 			{
-				player2.attackBox.left = player2.x + 10;
 				player2.attackBox.left = player2.position.X() + 10;
-				player2.attackBox.right = player2.x + width;
 				player2.attackBox.right = player2.position.X() + width;
 			}
 			else
 			{
-				player2.attackBox.left = player2.x - width;
 				player2.attackBox.left = player2.position.X() - width;
-				player2.attackBox.right = player2.x - 10;
 				player2.attackBox.right = player2.position.X() - 10;
 			}
 			player2.attackBox.top = centerY - height / 2;
@@ -1576,7 +1424,6 @@ void DrawSinglePlayer(Player& player, bool isPlayer1)
 	int graph = GetPlayerGraph(player, isPlayer1);
 
 	int frame = (player.state == CROUCH) ? 0 : player.frame;
-	DrawRectGraph((int)player.x - 32, (int)player.y - 64, frame * 64, 0, 64, 64, graph, TRUE, !player.isFacingRight);
 	DrawRectGraph((int)player.position.X() - 32, (int)player.position.Y() - 64, frame * 64, 0, 64, 64, graph, TRUE, !player.isFacingRight);
 }
 // プレイヤーの描画

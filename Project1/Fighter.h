@@ -30,11 +30,11 @@ struct HitBox
 
 struct Player
 {
-	float x;
-	float y;
+	//float x;
+	//float y;
 	Vector2 position;
-	float vx;
-	float vy;
+	//float vx;
+	//float vy;
 	Vector2 velocity;
 	float knockBack; // ノックバックの強さ
 	float hp; // キャラクターのHP

@@ -138,10 +138,14 @@
     <ClCompile Include="AttackHitbox.cpp" />
     <ClCompile Include="Fighter.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="SoundData.cpp" />
+    <ClCompile Include="SoundDatas.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AttackHitbox.h" />
     <ClInclude Include="Fighter.h" />
+    <ClInclude Include="SoundData.h" />
+    <ClInclude Include="SoundDatas.h" />
     <ClInclude Include="Vector2.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
